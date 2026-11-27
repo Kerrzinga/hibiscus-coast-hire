@@ -53,9 +53,15 @@
   /* Lead */
   .lead { background:var(--soft); border-bottom:1px solid var(--line); }
   .lead h1 { font-size:40px; margin-bottom:18px; }
+  .delivery-highlight { background:var(--sea-dark); color:#fff; border-radius:14px; padding:22px 26px; }
+  .delivery-highlight h2 { font-size:clamp(28px,3.5vw,38px); margin-bottom:6px; }
+  .delivery-highlight p { font-size:17px; }
+  .delivery-highlight a { display:inline-block; margin-top:8px; font-size:14px; text-decoration:underline; text-underline-offset:3px; }
+  .delivery-highlight a:focus-visible { outline:2px solid #fff; outline-offset:4px; }
   @media (max-width:600px) {
     .wrap { padding:0 18px; }
     .lead h1 { font-size:30px; }
+    .delivery-highlight { padding:20px; }
   }
 
   /* Sections */
@@ -94,8 +100,6 @@
   .card .desc { color:var(--muted); font-size:15px; flex:1; }
   .price { font-weight:800; color:var(--sand); font-size:20px; white-space:nowrap; }
   .price small { color:var(--muted); font-weight:600; font-size:13px; }
-  .items-note { margin-top:18px; font-size:14px; color:var(--muted); }
-  .items-note a { color:var(--sea); text-decoration:underline; font-weight:600; }
 
   /* Delivery */
   .chips { display:flex; flex-wrap:wrap; gap:9px; margin-top:22px; }
@@ -145,6 +149,11 @@
 <section class="pad pad-tight lead" id="hire">
   <div class="wrap">
     <h1>Table and chair hire on the Hibiscus Coast</h1>
+    <div class="delivery-highlight">
+      <h2>Free delivery &amp; pick-up</h2>
+      <p>Hiring up to 50 chairs and 10 tables? I'll deliver and collect them free across the Hibiscus Coast.</p>
+      <a href="#delivery">Need more? Let's work it out.</a>
+    </div>
     <div class="chips">
       <span class="chip">Ōrewa</span>
       <span class="chip">Silverdale</span>
@@ -204,7 +213,6 @@
       </div>
 
     </div>
-    <p class="items-note">* Free delivery and pick-up apply across the Hibiscus Coast. Just tell me how many of each you'd like and your date, and I'll confirm your total and send bank details.</p>
   </div>
 </section>
 
@@ -213,8 +221,8 @@
   <div class="wrap">
     <div class="eyebrow">Delivery</div>
     <h2 class="sec-title">Free delivery across the Hibiscus Coast</h2>
-    <p class="delivery-body">Free delivery and pick-up across the Hibiscus Coast for most orders. I'm flexible with timing, so I can drop off before your event and collect after, and nothing's rushed on the day. Just outside the area? Get in touch and I'll let you know.</p>
-    <p class="delivery-body" style="font-size:14px; margin-top:12px;">Large-volume orders that require additional transport may incur a delivery and collection charge. This will always be confirmed with you before booking.</p>
+    <p class="delivery-body">Hiring up to 50 chairs and 10 tables? I'll deliver and collect them free across the Hibiscus Coast. I'm flexible with timing, so I can drop off before your event and collect after, and nothing's rushed on the day. Just outside the area? Get in touch and I'll let you know.</p>
+    <p class="delivery-body">Need more than that? Get in touch and we can work out the best way to get everything to you. It may just mean an extra trip. If there's any delivery cost, I'll let you know before you book.</p>
   </div>
 </section>
 
@@ -225,9 +233,9 @@
     <h2 class="sec-title">The plain details</h2>
     <div class="faq">
       <div class="qa"><h3>How long do I get it for?</h3><p>As long as you need around your event. I'm flexible on drop-off and pick-up, so it doesn't have to be the day of the event, and nothing's rushed. I'll sort times that suit you.</p></div>
-      <div class="qa"><h3>What does delivery cost?</h3><p>Free right across the Hibiscus Coast (see the area above). Just outside it? Ask me and I'll let you know.</p></div>
+      <div class="qa"><h3>What does delivery cost?</h3><p>For up to 50 chairs and 10 tables, delivery and pick-up are free across the Hibiscus Coast. Need more, or a delivery a little further out? Let's talk it through. An extra trip may be all that's needed, and I'll confirm any delivery cost before you book.</p></div>
       <div class="qa"><h3>How do I book and pay?</h3><p>Tell me what you need and your date using the form below or a quick text. I'll confirm it's available and send my bank details, and a transfer secures your booking.</p></div>
-      <div class="qa"><h3>Do you set it up?</h3><p>Delivery and pick-up are included. Happy to help set up and pack down as well, just let me know.</p></div>
+      <div class="qa"><h3>Do you set it up?</h3><p>Happy to help set up and pack down, just let me know what you need.</p></div>
     </div>
   </div>
 </section>
