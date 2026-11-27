@@ -76,10 +76,23 @@
   .card:hover { transform:translateY(-4px); box-shadow:0 14px 30px rgba(15,125,140,.14); }
   .card .ph { aspect-ratio:4/3; overflow:hidden; border-bottom:1px solid var(--line); background:#f6f8f9; }
   .card .ph img { width:100%; height:100%; object-fit:cover; display:block; }
+  .card .carousel { position:relative; }
+  .card .carousel img[hidden] { display:none; }
+  .card .carousel img.product-photo { object-fit:contain; }
+  .carousel-button { position:absolute; top:50%; transform:translateY(-50%); width:44px; height:44px;
+                     border:1px solid rgba(255,255,255,.6); border-radius:50%; background:rgba(18,48,58,.38);
+                     color:#fff; cursor:pointer; display:grid; place-items:center; transition:background .2s; }
+  .carousel-button:hover, .carousel-button:focus-visible { background:rgba(18,48,58,.85); }
+  .carousel-button:focus-visible { outline:3px solid var(--sea); outline-offset:3px; }
+  .carousel-button.prev { left:10px; }
+  .carousel-button.next { right:10px; }
+  .carousel-button svg { width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:2; }
+  .carousel-button[hidden] { display:none; }
   .card .body { padding:18px 20px 20px; display:flex; flex-direction:column; gap:7px; flex:1; }
   .card h3 { font-size:20px; }
+  .card-heading { display:flex; align-items:baseline; justify-content:space-between; gap:8px 14px; flex-wrap:wrap; }
   .card .desc { color:var(--muted); font-size:15px; flex:1; }
-  .price { font-weight:800; color:var(--sand); font-size:20px; }
+  .price { font-weight:800; color:var(--sand); font-size:20px; white-space:nowrap; }
   .price small { color:var(--muted); font-weight:600; font-size:13px; }
   .items-note { margin-top:18px; font-size:14px; color:var(--muted); }
   .items-note a { color:var(--sea); text-decoration:underline; font-weight:600; }
@@ -146,29 +159,47 @@
     <div class="grid">
 
       <div class="card">
-        <div class="ph"><img src="images/table.jpg" alt="Trestle table"></div>
+        <div class="ph carousel" role="group" aria-roledescription="carousel" aria-label="Trestle table photos">
+          <img class="product-photo" src="images/products/table-2.jpg" alt="Trestle table viewed from the side" loading="lazy">
+          <img class="product-photo" src="images/products/table-4.jpg" alt="Table and chairs viewed from the end" loading="lazy" hidden>
+          <img class="product-photo" src="images/products/table-5.jpg" alt="Table and chairs viewed from the opposite side" loading="lazy" hidden>
+          <img src="images/table.jpg" alt="Trestle table" hidden>
+          <button class="carousel-button prev" type="button" aria-label="Previous table photo" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="14 5 7 12 14 19"/></svg></button>
+          <button class="carousel-button next" type="button" aria-label="Next table photo" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="10 5 17 12 10 19"/></svg></button>
+        </div>
         <div class="body">
-          <h3>Trestle Table</h3>
-          <p class="desc">Sturdy 1.8m trestle table hire. Seats 6-8 and wipes clean in a moment.</p>
-          <div class="price">$12 <small>each</small></div>
+          <div class="card-heading">
+            <h3>Trestle Table</h3>
+            <div class="price">$12 <small>each</small></div>
+          </div>
+          <p class="desc">Make room for everyone at your next gathering. Our 1.8m trestle tables seat 6–8 people, with plenty of space for shared meals, birthday cake or a BBQ spread.</p>
         </div>
       </div>
 
       <div class="card">
-        <div class="ph"><img src="images/chair.jpg" alt="White chair"></div>
+        <div class="ph carousel" role="group" aria-roledescription="carousel" aria-label="White chair photos">
+          <img class="product-photo" src="images/products/chair-1.jpg" alt="White folding chair viewed from the front" loading="lazy">
+          <img class="product-photo" src="images/products/chair-2.jpg" alt="White folding chairs arranged in a row" loading="lazy" hidden>
+          <img class="product-photo" src="images/products/chair-3.jpg" alt="Row of white folding chairs on the lawn" loading="lazy" hidden>
+          <img class="product-photo" src="images/products/chair-4.jpg" alt="White folding chairs viewed from behind" loading="lazy" hidden>
+          <img src="images/chair.jpg" alt="White chair" hidden>
+          <button class="carousel-button prev" type="button" aria-label="Previous chair photo" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="14 5 7 12 14 19"/></svg></button>
+          <button class="carousel-button next" type="button" aria-label="Next chair photo" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="10 5 17 12 10 19"/></svg></button>
+        </div>
         <div class="body">
-          <h3>Chair</h3>
+          <div class="card-heading">
+            <h3>Chair</h3>
+            <div class="price">$5 <small>each</small></div>
+          </div>
           <p class="desc">Clean white chair hire. Comfortable and smart for parties, dinners and events.</p>
-          <div class="price">$5 <small>each</small></div>
         </div>
       </div>
 
       <div class="card">
-        <div class="ph"><img src="images/cover.jpg" alt="Trestle table with a fitted white cover"></div>
+        <div class="ph"><img src="images/products/cloth.jpg" alt="Trestle table with a white tablecloth"></div>
         <div class="body">
-          <h3>Table Cover</h3>
-          <p class="desc">Fitted white table cover hire to smarten up your trestle tables in a moment.</p>
-          <div class="price">$8 <small>each</small></div>
+          <h3>Tablecloths</h3>
+          <p class="desc">Contact me for tablecloth options.</p>
         </div>
       </div>
 
@@ -248,6 +279,27 @@
   </div>
 </footer>
 
+<script>
+  document.querySelectorAll('.carousel').forEach(carousel => {
+    const slides = [...carousel.querySelectorAll('img')];
+    let current = 0;
+    const show = index => {
+      current = (index + slides.length) % slides.length;
+      slides.forEach((slide, i) => { slide.hidden = i !== current; });
+    };
+    carousel.querySelectorAll('button').forEach(button => {
+      button.hidden = false;
+      button.addEventListener('click', () => show(current + (button.classList.contains('next') ? 1 : -1)));
+    });
+    carousel.addEventListener('keydown', event => {
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        show(current + (event.key === 'ArrowRight' ? 1 : -1));
+      }
+    });
+    show(0);
+  });
+</script>
 </body>
 </html>
 
