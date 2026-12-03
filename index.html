@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Hibiscus Coast Hire | Tables &amp; Chairs for Hire</title>
 <meta name="description" content="Simple table and chair hire on the Hibiscus Coast. Trestle tables, chairs and table covers, delivered free across the Coast.">
+<meta property="og:image" content="https://hibiscuscoasthire.co.nz/images/products/table-4.jpg">
+<meta property="og:image:alt" content="Trestle table and white folding chairs set up on the lawn">
 <style>
   :root {
     --ink:#12303a; --sea:#0f7d8c; --sea-dark:#0b5f6b; --sand:#d94f38; --sand-dark:#bf4229;
@@ -100,6 +102,7 @@
   .card .desc { color:var(--muted); font-size:15px; flex:1; }
   .price { font-weight:800; color:var(--sand); font-size:20px; white-space:nowrap; }
   .price small { color:var(--muted); font-weight:600; font-size:13px; }
+  .pricing-note { margin-top:16px; color:var(--muted); font-size:14px; }
 
   /* Delivery */
   .chips { display:flex; flex-wrap:wrap; gap:9px; margin-top:22px; }
@@ -119,6 +122,12 @@
   .cbig { display:block; border:1px solid var(--line); border-radius:12px; padding:16px 18px; margin-bottom:12px;
           font-weight:700; font-size:17px; background:#fff; }
   .cbig:hover { border-color:var(--sea); background:#fff; }
+  .contact-links { display:flex; flex-direction:column; gap:12px; }
+  .contact-links .cbig { margin-bottom:0; }
+  @media (min-width:821px) {
+    .contact-links { flex-direction:row; }
+    .contact-links .cbig { flex:1; padding:16px 14px; white-space:nowrap; text-align:center; }
+  }
   .cnote { font-size:14px; color:var(--muted); margin-top:10px; line-height:1.7; }
   .cnote strong { color:var(--ink); }
   form label { display:block; font-weight:600; font-size:14px; margin:12px 0 5px; }
@@ -213,6 +222,7 @@
       </div>
 
     </div>
+    <p class="pricing-note">All prices are in NZ dollars. No GST is charged.</p>
   </div>
 </section>
 
@@ -245,11 +255,12 @@
   <div class="wrap">
     <div class="eyebrow">Get in touch</div>
     <h2 class="sec-title">Tell me what you need</h2>
-    <p class="sec-sub">Got an event in mind? Send me a message and we can work out the details together.</p>
+    <p class="sec-sub">Hi, I'm Dave. I live in Stanmore Bay and run Hibiscus Coast Hire. I'll deliver your tables and chairs and collect them afterwards.</p>
     <div class="contact-grid">
-      <div>
-        <!-- Phone is live. Email is a placeholder; add a real one or leave it out. -->
+      <div class="contact-links">
         <a class="cbig" href="tel:+64272472281">027 247 2281 <span style="color:var(--muted);font-weight:600;font-size:14px;">· call or text</span></a>
+        <a class="cbig" href="https://wa.me/64272472281" target="_blank" rel="noopener noreferrer">WhatsApp me</a>
+        <a class="cbig" href="https://m.me/hibiscuscoasthire" target="_blank" rel="noopener noreferrer">Message on Facebook</a>
       </div>
       <div>
         <form action="https://formsubmit.co/hibiscuscoasthire@gmail.com" method="POST">
